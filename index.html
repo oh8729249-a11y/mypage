@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1학년 통합과학2 | 생태통로를 위한 연구 탐구 보고서</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: #f4f7f5;
+      color: #1e293b;
+    }
+
+    @media print {
+      body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .report-paper {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      .page-break-before {
+        page-break-before: always;
+      }
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      height: 8px;
+      width: 8px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #e2e8f0;
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+
+    .candidate-card {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .candidate-card:hover {
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 상단 헤더 & 학생 정보 바 -->
+  <header class="bg-emerald-900 text-white shadow-md sticky top-0 z-40 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-700/80 border border-emerald-500/40 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-emerald-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-700 text-emerald-100">1학년 통합과학2 탐구활동</span>
+              <span id="save-status" class="text-xs text-emerald-300 flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> 자동 저장됨
+              </span>
+            </div>
+            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white mt-0.5">생태통로를 위한 연구 : 서울시 도심 생태통로 조성 프로젝트</h1>
+          </div>
+        </div>
+
+        <!-- 일시 및 학번·이름 입력 -->
+        <div class="flex flex-wrap items-center gap-2 bg-emerald-950/60 px-3 py-2 rounded-xl border border-emerald-700/50 text-xs sm:text-sm">
+          <div class="flex items-center gap-1">
+            <input type="text" id="meta-year" value="2026" maxlength="4" class="w-12 bg-emerald-900/90 border border-emerald-600/60 rounded px-1.5 py-1 text-center text-white focus:outline-none focus:border-emerald-300" />
+            <span class="text-emerald-200">년</span>
+            <input type="text" id="meta-month" placeholder="월" maxlength="2" class="w-9 bg-emerald-900/90 border border-emerald-600/60 rounded px-1 py-1 text-center text-white placeholder-emerald-400/60 focus:outline-none focus:border-emerald-300" />
+            <span class="text-emerald-200">월</span>
+            <input type="text" id="meta-day" placeholder="일" maxlength="2" class="w-9 bg-emerald-900/90 border border-emerald-600/60 rounded px-1 py-1 text-center text-white placeholder-emerald-400/60 focus:outline-none focus:border-emerald-300" />
+            <span class="text-emerald-200">일</span>
+            <input type="text" id="meta-weekday" placeholder="요일" maxlength="2" class="w-9 bg-emerald-900/90 border border-emerald-600/60 rounded px-1 py-1 text-center text-white placeholder-emerald-400/60 focus:outline-none focus:border-emerald-300" />
+            <span class="text-emerald-200">요일</span>
+            <input type="text" id="meta-period" placeholder="교시" maxlength="2" class="w-9 bg-emerald-900/90 border border-emerald-600/60 rounded px-1 py-1 text-center text-white placeholder-emerald-400/60 focus:outline-none focus:border-emerald-300" />
+            <span class="text-emerald-200">교시</span>
+          </div>
+          <span class="hidden sm:inline text-emerald-700">|</span>
+          <div class="flex items-center gap-1.5">
+            <span class="font-semibold text-emerald-200">1학년</span>
+            <input type="text" id="student-class" placeholder="반" maxlength="2" class="w-10 bg-emerald-900/90 border border-emerald-600/60 rounded px-1.5 py-1 text-center text-white placeholder-emerald-400/60 focus:outline-none focus:border-emerald-300" />
+            <span class="text-emerald-200">반</span>
+            <input type="text" id="student-number" placeholder="번" maxlength="2" class="w-10 bg-emerald-900/90 border border-emerald-600/60 rounded px-1.5 py-1 text-center text-white placeholder-emerald-400/60 focus:outline-none focus:border-emerald-300" />
+            <span class="text-emerald-200">번</span>
+            <input type="text" id="student-name" placeholder="이름 입력" maxlength="10" class="w-24 bg-emerald-900/90 border border-emerald-600/60 rounded px-2 py-1 text-white placeholder-emerald-400/60 focus:outline-none focus:border-emerald-300" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 단계별 내비게이션 탭 -->
+    <div class="bg-emerald-800/90 border-t border-emerald-700/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <nav class="flex overflow-x-auto no-scrollbar py-2 gap-2" aria-label="탐구 단계">
+          <button onclick="switchStep(1)" id="tab-1" class="step-tab flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-all bg-white text-emerald-950 shadow-sm">
+            <span class="w-5 h-5 rounded-full bg-emerald-600 text-white text-xs flex items-center justify-center font-bold">1</span>
+            <span>사전 조사 & 후보지 선정</span>
+            <span id="badge-1" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          </button>
+          <button onclick="switchStep(2)" id="tab-2" class="step-tab flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all text-emerald-100 hover:bg-emerald-700/60">
+            <span class="w-5 h-5 rounded-full bg-emerald-700 text-emerald-100 text-xs flex items-center justify-center font-bold">2</span>
+            <span>건설 후 효과 조사 설계</span>
+            <span id="badge-2" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          </button>
+          <button onclick="switchStep(3)" id="tab-3" class="step-tab flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all text-emerald-100 hover:bg-emerald-700/60">
+            <span class="w-5 h-5 rounded-full bg-emerald-700 text-emerald-100 text-xs flex items-center justify-center font-bold">3</span>
+            <span>효과 조사 후 문제점 해결</span>
+            <span id="badge-3" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          </button>
+          <button onclick="switchStep(4)" id="tab-4" class="step-tab flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all text-emerald-100 hover:bg-emerald-700/60 ml-auto border border-emerald-500/40">
+            <svg class="w-4 h-4 text-emerald-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span>최종 보고서 미리보기 · 제출</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 콘텐츠 영역 -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- =========================================================
+         STEP 1: 사전 조사 자료 분석 및 최종 후보지 선정
+    ========================================================== -->
+    <section id="step-1" class="step-section space-y-6">
+      <!-- 상황 브리핑 카드 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md">
+              STEP 01 · 사전 작업 및 입지 선정
+            </span>
+            <h2 class="text-xl font-bold text-slate-900 mt-1.5">「서울시 도심 생태통로 조성 사업」 연구팀 미션</h2>
+          </div>
+          <div class="flex items-center gap-3 bg-amber-50 border border-amber-200/80 px-4 py-2.5 rounded-xl shrink-0">
+            <div class="text-right">
+              <div class="text-xs font-medium text-amber-800">시비 총 예산 한도</div>
+              <div class="text-lg font-extrabold text-amber-900">40억 원 <span class="text-xs font-normal text-amber-700">(단 1곳 선정)</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="mt-4 text-sm sm:text-base text-slate-700 leading-relaxed">
+          서울시 곳곳에 도로 건설 이후, 인근 서식지의 고라니·너구리 등의 <strong>로드킬(도로 위 야생동물 사고)</strong>이 급증하고 서식지가 둘로 단편화되었다. 시에서는 도로 개설과 시가지 확장으로 끊어진 도시 녹지축을 연결하기 위해 <strong>생태통로 1곳과 유도 울타리</strong>를 설치하기로 하였다. 사전 조사 용역팀이 분석한 잠정 후보지 3곳(A, B, C)의 데이터를 비교·분석하여 <strong>가장 우선적으로 건설해야 할 단 1곳의 최종 후보지</strong>를 결정해 보자.
+        </p>
+      </div>
+
+      <!-- 데이터 비교 도구 툴바 -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-800 text-white px-4 py-3 rounded-xl shadow-sm">
+        <div class="flex items-center gap-2 text-sm font-medium">
+          <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+          <span>생태통로 후보지 사전 조사 자료 비교</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="inline-flex rounded-lg bg-slate-700 p-0.5 text-xs">
+            <button onclick="setDataView('table')" id="view-table-btn" class="px-3 py-1.5 rounded-md font-semibold bg-emerald-600 text-white transition">비교표 뷰</button>
+            <button onclick="setDataView('cards')" id="view-cards-btn" class="px-3 py-1.5 rounded-md font-semibold text-slate-300 hover:text-white transition">카드 뷰</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 뷰 1: 상세 비교표 (Table View) -->
+      <div id="data-table-view" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto custom-scrollbar">
+          <table class="w-full text-left border-collapse min-w-[820px]">
+            <thead>
+              <tr class="bg-slate-100 border-b border-slate-200 text-slate-800 text-sm">
+                <th class="py-3.5 px-4 font-bold w-32 border-r border-slate-200">조사 영역</th>
+                <th class="py-3.5 px-4 font-bold w-40 border-r border-slate-200">세부 항목</th>
+                <th class="py-3.5 px-4 font-bold w-1/4 border-r border-slate-200 bg-emerald-50/70 text-emerald-950">
+                  <div class="flex items-center justify-between">
+                    <span>후보지 A</span>
+                    <span class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-200/80 text-emerald-900">산림축 허리</span>
+                  </div>
+                  <div class="text-xs font-normal text-emerald-800 mt-0.5">관악산-우면산 연결 녹지축</div>
+                </th>
+                <th class="py-3.5 px-4 font-bold w-1/4 border-r border-slate-200 bg-sky-50/70 text-sky-950">
+                  <div class="flex items-center justify-between">
+                    <span>후보지 B</span>
+                    <span class="text-xs font-semibold px-2 py-0.5 rounded bg-sky-200/80 text-sky-900">수변 이동축</span>
+                  </div>
+                  <div class="text-xs font-normal text-sky-800 mt-0.5">탄천-한강 합류부 간선도로</div>
+                </th>
+                <th class="py-3.5 px-4 font-bold w-1/4 bg-amber-50/70 text-amber-950">
+                  <div class="flex items-center justify-between">
+                    <span>후보지 C</span>
+                    <span class="text-xs font-semibold px-2 py-0.5 rounded bg-amber-200/80 text-amber-900">국립공원 경계</span>
+                  </div>
+                  <div class="text-xs font-normal text-amber-800 mt-0.5">북한산국립공원 외곽순환부</div>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-sm">
+              <!-- 법정 보호지역 -->
+              <tr>
+                <td class="py-3.5 px-4 font-bold text-slate-700 bg-slate-50/60 border-r border-slate-200">법정 보호지역 및 생태등급</td>
+                <td class="py-3.5 px-4 font-semibold text-slate-600 border-r border-slate-200">보호지역 및 도시생태현황도</td>
+                <td class="py-3.5 px-4 border-r border-slate-200 align-top">
+                  <span class="inline-block text-xs font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 mb-1">비오톱 1등급</span>
+                  <p class="text-slate-700 leading-snug">서울시 도시생태현황도 비오톱 1등급, 생태·경관보전지역 인접</p>
+                </td>
+                <td class="py-3.5 px-4 border-r border-slate-200 align-top">
+                  <span class="inline-block text-xs font-semibold px-2 py-0.5 rounded bg-sky-100 text-sky-800 mb-1">철새보호구역 인접</span>
+                  <p class="text-slate-700 leading-snug">생태경관보전지역(철새보호구역) 인접, 주변은 일반 상업·주거 완충녹지</p>
+                </td>
+                <td class="py-3.5 px-4 align-top">
+                  <span class="inline-block text-xs font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-800 mb-1">국립공원 완충구역</span>
+                  <p class="text-slate-700 leading-snug">국립공원(북한산) 완충구역, 비오톱 1등급지</p>
+                </td>
+              </tr>
+
+              <!-- 야생동물 서식 및 이동 -->
+              <tr>
+                <td rowspan="3" class="py-3.5 px-4 font-bold text-slate-700 bg-slate-50/60 border-r border-slate-200">야생동물 서식 및 이동</td>
+                <td class="py-3.5 px-4 font-semibold text-slate-600 border-r border-slate-200">출현 종 및 목표 분류군</td>
+                <td class="py-3.5 px-4 border-r border-slate-200 align-top">
+                  <div class="text-xs font-bold text-rose-700 mb-1">멸종위기 Ⅱ급: 삵·맹꽁이</div>
+                  <p class="text-slate-700">너구리, 오소리, 다람쥐, 청딱다구리</p>
+                </td>
+                <td class="py-3.5 px-4 border-r border-slate-200 align-top">
+                  <div class="text-xs font-bold text-rose-700 mb-1">멸종위기 Ⅱ급: 수달·새호리기</div>
+                  <p class="text-slate-700">너구리, 족제비, 고라니</p>
+                </td>
+                <td class="py-3.5 px-4 align-top">
+                  <div class="text-xs font-bold text-rose-700 mb-1">멸종위기 Ⅱ급: 하늘다람쥐·담비</div>
+                  <p class="text-slate-700">멧돼지, 고라니, 너구리</p>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 font-semibold text-slate-600 border-r border-slate-200">서식지 연결성 및 이동축</td>
+                <td class="py-3.5 px-4 border-r border-slate-200 align-top">
+                  <p class="text-slate-800 font-medium">한강 남부 핵심 산림축(관악산~우면산~청계산)의 허리 구간으로 산림 연속성 우수</p>
+                </td>
+                <td class="py-3.5 px-4 border-r border-slate-200 align-top">
+                  <p class="text-slate-700">하천과 한강 본류를 잇는 수변 이동축이나, <span class="text-rose-700 font-medium">도로 건너편은 공원 산책로 위주</span></p>
+                </td>
+                <td class="py-3.5 px-4 align-top">
+                  <p class="text-slate-800 font-medium">대규모 원시림에 가까운 산림 생태계 연결 (북한산~도봉산 축)</p>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 font-semibold text-slate-600 border-r border-slate-200">최근 2년 로드킬 건수</td>
+                <td class="py-3.5 px-4 border-r border-slate-200 align-top">
+                  <div class="flex items-baseline justify-between mb-1">
+                    <span class="text-base font-extrabold text-slate-900">연평균 34건</span>
+                    <span class="text-xs text-slate-500">중간 수준</span>
+                  </div>
+                  <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden mb-1.5">
+                    <div class="bg-emerald-600 h-full rounded-full" style="width: 71%"></div>
+                  </div>
+                  <p class="text-xs text-slate-600">너구리 18, 고라니 9, 삵 2, 양서류·소형포유류 5</p>
+                </td>
+                <td class="py-3.5 px-4 border-r border-slate-200 align-top">
+                  <div class="flex items-baseline justify-between mb-1">
+                    <span class="text-base font-extrabold text-rose-700">연평균 48건</span>
+                    <span class="text-xs font-bold text-rose-600">최다 발생</span>
+                  </div>
+                  <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden mb-1.5">
+                    <div class="bg-rose-500 h-full rounded-full" style="width: 100%"></div>
+                  </div>
+                  <p class="text-xs text-slate-600">너구리 29, 고라니 14, 수달 1, 기타 4</p>
+                </td>
+                <td class="py-3.5 px-4 align-top">
+                  <div class="flex items-baseline justify-between mb-1">
+                    <span class="text-base font-extrabold text-slate-900">연평균 11건</span>
+                    <span class="text-xs text-slate-500">최소 발생</span>
+                  </div>
+                  <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden mb-1.5">
+                    <div class="bg-amber-500 h-full rounded-full" style="width: 23%"></div>
+                  </div>
+                  <p class="text-xs text-slate-600">고라니 6, 너구리 4, 담비 1</p>
+                </td>
+              </tr>
+
+              <!-- 지형 및 도로 구조 -->
+              <tr>
+                <td rowspan="2" class="py-3.5 px-4 font-bold text-slate-700 bg-slate-50/60 border-r border-slate-200">지형 및 도로 구조</td>
+                <td class="py-3.5 px-4 font-semibold text-slate-600 border-r border-slate-200">지형 및 도로 구조</td>
+                <td class="py-3.5 px-4 border-r border-slate-200 align-top">
+                  <p class="text-slate-800">산허리를 깎아 만든 왕복 6차선 절토 구간 <span class="text-emerald-700 font-semibold">(양쪽 능선 높이가 도로와 비슷해 육교형 연결 용이)</span></p>
+                </td>
+                <td class="py-3.5 px-4 border-r border-slate-200 align-top">
+                  <p class="text-slate-700">하천 제방 위 왕복 8차선 평탄 도로 <span class="text-rose-700 font-medium">(도로 폭이 넓고 지반이 낮아 긴 경사로·고가 구조 필요)</span></p>
+                </td>
+                <td class="py-3.5 px-4 align-top">
+                  <p class="text-slate-700">양쪽 모두 <span class="text-rose-700 font-medium">급경사 화강암 암반 지대, 단층 파쇄대 일부 분포</span></p>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 font-semibold text-slate-600 border-r border-slate-200">토지 소유 및 예상 공사비</td>
+                <td class="py-3.5 px-4 border-r border-slate-200 align-top">
+                  <div class="flex items-baseline justify-between mb-1">
+                    <span class="text-base font-extrabold text-emerald-700">27억 원</span>
+                    <span class="text-xs text-emerald-700 font-medium">예산 내 여유 (67.5%)</span>
+                  </div>
+                  <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden mb-1.5">
+                    <div class="bg-emerald-600 h-full rounded-full" style="width: 67.5%"></div>
+                  </div>
+                  <p class="text-xs text-slate-600">국유지 85% + 사유지 15%</p>
+                </td>
+                <td class="py-3.5 px-4 border-r border-slate-200 align-top">
+                  <div class="flex items-baseline justify-between mb-1">
+                    <span class="text-base font-extrabold text-rose-700">39억 원</span>
+                    <span class="text-xs text-rose-600 font-medium">한도 육박 (97.5%)</span>
+                  </div>
+                  <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden mb-1.5">
+                    <div class="bg-rose-500 h-full rounded-full" style="width: 97.5%"></div>
+                  </div>
+                  <p class="text-xs text-slate-600">사유지 80% + 국유지 20% (보상비·난이도 높음)</p>
+                </td>
+                <td class="py-3.5 px-4 align-top">
+                  <div class="flex items-baseline justify-between mb-1">
+                    <span class="text-base font-extrabold text-slate-900">29억 원</span>
+                    <span class="text-xs text-slate-500">암반 보강비 포함 (72.5%)</span>
+                  </div>
+                  <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden mb-1.5">
+                    <div class="bg-amber-500 h-full rounded-full" style="width: 72.5%"></div>
+                  </div>
+                  <p class="text-xs text-slate-600">국유지 100%</p>
+                </td>
+              </tr>
+
+              <!-- 도시 교란 요인 -->
+              <tr>
+                <td class="py-3.5 px-4 font-bold text-slate-700 bg-slate-50/60 border-r border-slate-200">토지 이용 및 도시 교란 요인</td>
+                <td class="py-3.5 px-4 font-semibold text-slate-600 border-r border-slate-200">도시 인위적 교란 요인</td>
+                <td class="py-3.5 px-4 border-r border-slate-200 align-top">
+                  <p class="text-slate-800">야간 등산로 통제 구역, <span class="text-emerald-700 font-semibold">도로 가로등 차광막 설치 가능</span></p>
+                </td>
+                <td class="py-3.5 px-4 border-r border-slate-200 align-top">
+                  <p class="text-rose-700 font-medium">24시간 교량·가로등 빛공해, 심야 차량 통행량 최다. 야간 산책 시민 다수</p>
+                </td>
+                <td class="py-3.5 px-4 align-top">
+                  <p class="text-slate-800">야간 조명·차량 통행 적음(교란 최소), 단 주간 등산객 유입 있음</p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="bg-slate-50 px-4 py-2.5 border-t border-slate-200 text-xs text-slate-600">
+          ※ <strong>도시 교란 요인</strong>: 도시화 과정에서 인간의 활동과 인공 환경 조성으로 인해 기존의 자연 생태계나 도시의 물리적·사회적 균형을 무너뜨리는 외부 압력 및 방해 요소를 의미한다.
+        </div>
+      </div>
+
+      <!-- 뷰 2: 카드 비교 뷰 (Mobile / Card View) -->
+      <div id="data-cards-view" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- 카드 A -->
+        <div class="bg-white rounded-2xl border-2 border-emerald-200 shadow-sm p-5 space-y-4">
+          <div class="border-b border-slate-100 pb-3">
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">후보지 A</span>
+            <h3 class="text-lg font-bold text-slate-900 mt-2">관악산-우면산 연결 녹지축</h3>
+            <p class="text-xs text-slate-500 mt-0.5">비오톱 1등급, 생태·경관보전지역 인접</p>
+          </div>
+          <div class="space-y-2.5 text-sm">
+            <div class="p-3 rounded-xl bg-slate-50">
+              <div class="text-xs font-bold text-slate-500">출현 종 & 연결성</div>
+              <div class="font-semibold text-rose-700 mt-0.5">멸종위기 Ⅱ급 삵·맹꽁이, 너구리, 오소리 등</div>
+              <div class="text-slate-700 text-xs mt-1">한강 남부 핵심 산림축(관악산~우면산~청계산) 허리 구간으로 산림 연속성 우수</div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="p-3 rounded-xl bg-slate-50">
+                <div class="text-xs font-bold text-slate-500">최근 2년 로드킬</div>
+                <div class="text-base font-extrabold text-slate-900 mt-0.5">연평균 34건</div>
+                <div class="text-[11px] text-slate-500">너구리18, 고라니9, 삵2 등</div>
+              </div>
+              <div class="p-3 rounded-xl bg-emerald-50">
+                <div class="text-xs font-bold text-emerald-700">예상 공사비</div>
+                <div class="text-base font-extrabold text-emerald-900 mt-0.5">27억 원</div>
+                <div class="text-[11px] text-emerald-700">국유지 85% + 사유지 15%</div>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 text-xs space-y-1">
+              <div><strong>지형:</strong> 왕복 6차선 절토 구간 (양쪽 능선 높이 비슷해 육교형 연결 용이)</div>
+              <div><strong>교란:</strong> 야간 등산로 통제, 가로등 차광막 설치 가능</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 카드 B -->
+        <div class="bg-white rounded-2xl border-2 border-sky-200 shadow-sm p-5 space-y-4">
+          <div class="border-b border-slate-100 pb-3">
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-100 text-sky-800">후보지 B</span>
+            <h3 class="text-lg font-bold text-slate-900 mt-2">탄천-한강 합류부 간선도로 구간</h3>
+            <p class="text-xs text-slate-500 mt-0.5">생태경관보전지역(철새보호구역) 인접</p>
+          </div>
+          <div class="space-y-2.5 text-sm">
+            <div class="p-3 rounded-xl bg-slate-50">
+              <div class="text-xs font-bold text-slate-500">출현 종 & 연결성</div>
+              <div class="font-semibold text-rose-700 mt-0.5">멸종위기 Ⅱ급 수달·새호리기, 너구리, 고라니</div>
+              <div class="text-slate-700 text-xs mt-1">수변 이동축이나 도로 건너편은 공원 산책로 위주</div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="p-3 rounded-xl bg-rose-50">
+                <div class="text-xs font-bold text-rose-700">최근 2년 로드킬</div>
+                <div class="text-base font-extrabold text-rose-900 mt-0.5">연평균 48건</div>
+                <div class="text-[11px] text-rose-700">너구리29, 고라니14, 수달1 등</div>
+              </div>
+              <div class="p-3 rounded-xl bg-rose-50">
+                <div class="text-xs font-bold text-rose-700">예상 공사비</div>
+                <div class="text-base font-extrabold text-rose-900 mt-0.5">39억 원</div>
+                <div class="text-[11px] text-rose-700">사유지 80% + 국유지 20%</div>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 text-xs space-y-1">
+              <div><strong>지형:</strong> 왕복 8차선 평탄 도로 (도로 폭 넓고 지반 낮아 긴 경사로·고가 필요)</div>
+              <div><strong>교란:</strong> 24시간 빛공해, 심야 차량 최다, 야간 산책 시민 다수</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 카드 C -->
+        <div class="bg-white rounded-2xl border-2 border-amber-200 shadow-sm p-5 space-y-4">
+          <div class="border-b border-slate-100 pb-3">
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">후보지 C</span>
+            <h3 class="text-lg font-bold text-slate-900 mt-2">북한산국립공원 경계 외곽순환부</h3>
+            <p class="text-xs text-slate-500 mt-0.5">국립공원 완충구역, 비오톱 1등급지</p>
+          </div>
+          <div class="space-y-2.5 text-sm">
+            <div class="p-3 rounded-xl bg-slate-50">
+              <div class="text-xs font-bold text-slate-500">출현 종 & 연결성</div>
+              <div class="font-semibold text-rose-700 mt-0.5">멸종위기 Ⅱ급 하늘다람쥐·담비, 멧돼지, 고라니</div>
+              <div class="text-slate-700 text-xs mt-1">대규모 원시림에 가까운 산림 생태계 연결 (북한산~도봉산 축)</div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="p-3 rounded-xl bg-slate-50">
+                <div class="text-xs font-bold text-slate-500">최근 2년 로드킬</div>
+                <div class="text-base font-extrabold text-slate-900 mt-0.5">연평균 11건</div>
+                <div class="text-[11px] text-slate-500">고라니6, 너구리4, 담비1</div>
+              </div>
+              <div class="p-3 rounded-xl bg-amber-50">
+                <div class="text-xs font-bold text-amber-700">예상 공사비</div>
+                <div class="text-base font-extrabold text-amber-900 mt-0.5">29억 원</div>
+                <div class="text-[11px] text-amber-700">국유지 100% (암반 보강 포함)</div>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 text-xs space-y-1">
+              <div><strong>지형:</strong> 양쪽 모두 급경사 화강암 암반 지대, 단층 파쇄대 일부 분포</div>
+              <div><strong>교란:</strong> 야간 조명·차량 적음(교란 최소), 주간 등산객 유입</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 학생 탐구 활동 1번 입력 영역 -->
+      <div class="bg-white rounded-2xl border-2 border-emerald-600/30 shadow-sm p-5 sm:p-6 space-y-5">
+        <div>
+          <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md">탐구 문항 1</span>
+          <h3 class="text-lg font-bold text-slate-900 mt-1.5">1. 사전 조사 용역팀의 자료를 기반으로 가장 우선적으로 건설해야 할 후보지를 선정하고 그 이유를 작성해 보자.</h3>
+        </div>
+
+        <!-- 후보지 선택 버튼 -->
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-2">최종 선정 후보지 선택 (1곳)</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <button type="button" onclick="selectCandidate('A')" id="cand-btn-A" class="candidate-card text-left p-4 rounded-xl border-2 border-slate-200 hover:border-emerald-500 bg-white focus:outline-none">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-base text-slate-900">후보지 A</span>
+                <span class="cand-check w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center text-white text-xs">✓</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1">관악산-우면산 연결 녹지축</p>
+            </button>
+            <button type="button" onclick="selectCandidate('B')" id="cand-btn-B" class="candidate-card text-left p-4 rounded-xl border-2 border-slate-200 hover:border-sky-500 bg-white focus:outline-none">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-base text-slate-900">후보지 B</span>
+                <span class="cand-check w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center text-white text-xs">✓</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1">탄천-한강 합류부 간선도로</p>
+            </button>
+            <button type="button" onclick="selectCandidate('C')" id="cand-btn-C" class="candidate-card text-left p-4 rounded-xl border-2 border-slate-200 hover:border-amber-500 bg-white focus:outline-none">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-base text-slate-900">후보지 C</span>
+                <span class="cand-check w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center text-white text-xs">✓</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1">북한산국립공원 외곽순환부</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- 선정 이유 작성 -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="ans-1-reason" class="block text-sm font-semibold text-slate-700">선정 이유 및 타 후보지 대비 타당성 서술</label>
+            <span id="count-1" class="text-xs text-slate-400">0자</span>
+          </div>
+          <textarea id="ans-1-reason" rows="5" placeholder="선정한 후보지의 생태적 가치, 로드킬 예방 효과, 지형·예산(40억 원 한도) 조건, 도시 교란 요인 등을 종합하여 타당한 이유를 서술해 보자." class="w-full rounded-xl border border-slate-300 p-3.5 text-sm text-slate-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"></textarea>
+        </div>
+
+        <div class="flex justify-end pt-2">
+          <button onclick="switchStep(2)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm shadow-sm transition">
+            <span>다음 단계: 효과 조사 설계</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STEP 2: 생태통로 건설 후 효과 조사
+    ========================================================== -->
+    <section id="step-2" class="step-section hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md">
+          STEP 02 · 사후 모니터링 및 과학적 검증
+        </span>
+        <h2 class="text-xl font-bold text-slate-900 mt-1.5">&lt;생태통로 건설 후 효과 조사&gt;</h2>
+        <p class="mt-2 text-sm sm:text-base text-slate-700 leading-relaxed">
+          만들어진 생태통로가 실제로 효과가 있었는지 검증하는 일을 여러분이 속한 연구팀이 진행하여야 한다. 과학적 탐구 과정(대조 실험 설계 및 정량적·정성적 자료 확보)에 따라 연구 방법을 제시해 보자.
+        </p>
+      </div>
+
+      <!-- 1. 대조 실험 설계 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-slate-900">1. 대조 실험 설계</h3>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse border border-slate-300 text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-800">
+                <th class="border border-slate-300 p-3 w-44 text-center font-bold">구분</th>
+                <th class="border border-slate-300 p-3 text-center font-bold bg-slate-200/60">대조군 (Control Group)</th>
+                <th class="border border-slate-300 p-3 text-center font-bold bg-emerald-50 text-emerald-950">실험군 (Experimental Group)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th class="border border-slate-300 p-3 bg-slate-50 font-semibold text-slate-700 text-left align-top">
+                  설정 내용<br><span class="text-xs font-normal text-slate-500">(구체적 구간 및 조건)</span>
+                </th>
+                <td class="border border-slate-300 p-2.5 align-top">
+                  <textarea id="ans-2-control" rows="4" placeholder="대조군의 구체적 구간 및 조건을 작성해 보자." class="w-full rounded-lg border border-slate-200 p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                </td>
+                <td class="border border-slate-300 p-2.5 align-top bg-emerald-50/20">
+                  <textarea id="ans-2-exp" rows="4" placeholder="실험군의 구체적 구간 및 조건을 작성해 보자." class="w-full rounded-lg border border-slate-200 p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                </td>
+              </tr>
+              <tr>
+                <th class="border border-slate-300 p-3 bg-slate-50 font-semibold text-slate-700 text-left align-top">
+                  대조군과 실험군 선정 시<br>고려해야 할 사항<br><span class="text-xs font-normal text-slate-500">(통제 변인)</span>
+                </th>
+                <td colspan="2" class="border border-slate-300 p-2.5 align-top">
+                  <textarea id="ans-2-consider" rows="3" placeholder="대조군과 실험군 선정 시 동일하게 유지해야 할 조건(통제 변인)을 작성해 보자." class="w-full rounded-lg border border-slate-200 p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 2. 검증을 위한 자료 확보 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-slate-900">2. 검증을 위한 자료 확보</h3>
+        </div>
+
+        <div class="space-y-4">
+          <!-- (1) -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+            <label for="ans-2-method1" class="block font-bold text-slate-800 text-sm sm:text-base">
+              (1) 이동 경로 및 실제 횡단 여부 검증
+            </label>
+            <p class="text-xs sm:text-sm text-slate-600">동물이 통로 입구만 서성이는지, 실제로 반대편 서식지까지 건너가는지를 어떻게 측정할지 작성해 보자.</p>
+            <textarea id="ans-2-method1" rows="3" placeholder="이동 경로 및 실제 횡단 여부를 측정할 구체적인 조사 방법을 작성해 보자." class="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+          </div>
+
+          <!-- (2) -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+            <label for="ans-2-method2" class="block font-bold text-slate-800 text-sm sm:text-base">
+              (2) 로드킬 예방 효과 검증
+            </label>
+            <p class="text-xs sm:text-sm text-slate-600">로드킬 감소 여부를 어떤 기간과 기준으로 비교할지 작성해 보자.</p>
+            <textarea id="ans-2-method2" rows="3" placeholder="로드킬 감소 여부를 검증하기 위한 비교 기간과 기준을 작성해 보자." class="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+          </div>
+
+          <!-- (3) -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+            <label for="ans-2-method3" class="block font-bold text-slate-800 text-sm sm:text-base">
+              (3) 서식지 연결성 회복 (장기 생물학적 지표)
+            </label>
+            <p class="text-xs sm:text-sm text-slate-600">단순한 물리적 이동을 넘어 양쪽 서식지가 하나의 생태계로 회복되었음을 입증할 장기 자료를 작성해 보자.</p>
+            <textarea id="ans-2-method3" rows="3" placeholder="서식지 연결성 회복을 입증할 장기 생물학적 지표를 작성해 보자." class="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <button onclick="switchStep(1)" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span>이전 단계</span>
+          </button>
+          <button onclick="switchStep(3)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm shadow-sm transition">
+            <span>다음 단계: 사후 문제점 해결</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STEP 3: 효과 조사 후 문제점 해결
+    ========================================================== -->
+    <section id="step-3" class="step-section hidden space-y-6">
+      <div class="bg-amber-50/90 rounded-2xl border border-amber-200 shadow-sm p-5 sm:p-6">
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-200/70 px-2.5 py-1 rounded-md">
+          STEP 03 · 피드백 및 생태공학적 개선
+        </span>
+        <h2 class="text-xl font-bold text-slate-900 mt-1.5">&lt;효과 조사 후 문제점 해결&gt;</h2>
+        <div class="mt-3 p-4 rounded-xl bg-white border border-amber-200 text-slate-800 text-sm sm:text-base leading-relaxed font-medium">
+          “사후 모니터링 결과, <strong>로드킬은 크게 줄었지만 생태통로를 통한 동물들의 이동량은 생각보다 적었다.</strong> 또한 자료 분석을 통해 확인된 바로는 <strong>생태통로 내부 카메라에 동물이 거의 찍히지 않았다.</strong>”
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-slate-900">1. 생태통로를 통한 동물들의 이동량이 적은 이유와 개선 방법을 작성해 보자.</h3>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- 원인 분석 -->
+          <div class="space-y-2">
+            <label for="ans-3-cause" class="flex items-center gap-2 font-bold text-slate-800 text-sm sm:text-base">
+              <span class="w-6 h-6 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center text-xs font-extrabold">원인</span>
+              <span>이동량이 적은 이유 (현상 분석)</span>
+            </label>
+            <textarea id="ans-3-cause" rows="6" placeholder="로드킬이 줄어든 이유와 생태통로 내부 카메라에 동물이 거의 찍히지 않은 원인을 서술해 보자." class="w-full rounded-xl border border-slate-300 p-3.5 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+          </div>
+
+          <!-- 개선 방안 -->
+          <div class="space-y-2">
+            <label for="ans-3-solution" class="flex items-center gap-2 font-bold text-slate-800 text-sm sm:text-base">
+              <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-extrabold">개선</span>
+              <span>생태통로 이용률 향상을 위한 개선 방법</span>
+            </label>
+            <textarea id="ans-3-solution" rows="6" placeholder="분석한 원인에 대응하여 동물들이 생태통로를 실제로 이용하도록 유도할 구체적인 개선 방법을 서술해 보자." class="w-full rounded-xl border border-slate-300 p-3.5 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-3">
+          <button onclick="switchStep(2)" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span>이전 단계</span>
+          </button>
+          <button onclick="switchStep(4)" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-md transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>최종 보고서 확인 및 제출</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STEP 4: 최종 탐구활동 보고서 미리보기 & 출력/복사
+    ========================================================== -->
+    <section id="step-4" class="step-section hidden space-y-5">
+      <!-- 상단 액션 바 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">보고서 작성</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">아래 보고서 내용을 확인한 뒤, 텍스트를 복사하여 구글폼에 제출하자.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="resetAllData()" class="px-3.5 py-2 rounded-xl border border-rose-200 text-rose-700 hover:bg-rose-50 text-xs sm:text-sm font-semibold transition">
+            초기화
+          </button>
+          <button onclick="copyReportText()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-semibold transition">
+            <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+            </svg>
+            <span>텍스트 전체 복사</span>
+          </button>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSf81qjFQZlAmaX9H_EvS3F4DF1fJvEmh5opqtElMShkxjPwjw/viewform?usp=sharing&ouid=107081498725718131088" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+            <span>구글폼 작성</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 미작성 항목 알림 배너 -->
+      <div id="incomplete-alert" class="hidden bg-amber-50 border border-amber-300 rounded-xl p-4 text-sm text-amber-900 no-print">
+        <div class="font-bold flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+          <span>아직 작성되지 않은 항목이 있다:</span>
+        </div>
+        <p id="incomplete-list" class="text-xs mt-1 text-amber-800"></p>
+      </div>
+
+      <!-- A4 보고서 양식 -->
+      <div class="report-paper bg-white rounded-2xl border border-slate-300 shadow-md p-6 sm:p-10 max-w-4xl mx-auto space-y-6">
+        <!-- 보고서 상단 표 -->
+        <table class="w-full border-collapse border-2 border-slate-800 text-sm">
+          <tr>
+            <th rowspan="2" class="border border-slate-800 bg-slate-100 p-3 text-center font-extrabold text-base w-28">탐구활동<br>보고서</th>
+            <th class="border border-slate-800 bg-slate-50 p-2.5 text-center font-bold w-20">제목</th>
+            <td colspan="4" class="border border-slate-800 p-2.5 font-bold text-base text-slate-900">생태통로를 위한 연구 (서울시 도심 생태통로 조성 사업)</td>
+            <th class="border border-slate-800 bg-slate-50 p-2.5 text-center font-bold w-20">평가</th>
+          </tr>
+          <tr>
+            <th class="border border-slate-800 bg-slate-50 p-2 text-center font-bold">일시</th>
+            <td class="border border-slate-800 p-2 text-center text-slate-700" id="rep-date">2026년 &nbsp;&nbsp;월 &nbsp;&nbsp;일 &nbsp;&nbsp;요일 &nbsp;&nbsp;교시</td>
+            <td class="border border-slate-800 p-2 text-center font-semibold">1학년</td>
+            <td class="border border-slate-800 p-2 text-center font-semibold" id="rep-class">___반</td>
+            <td class="border border-slate-800 p-2 text-center font-semibold" id="rep-num">___번</td>
+            <td class="border border-slate-800 p-2 text-center font-bold" id="rep-name">이름: ________</td>
+          </tr>
+        </table>
+
+        <!-- 섹션 1 -->
+        <div class="space-y-2">
+          <h3 class="text-base font-extrabold text-slate-900 border-b-2 border-slate-800 pb-1">
+            Ⅰ. 생태통로 후보지 선정 및 타당성 분석
+          </h3>
+          <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-300">
+            <div class="text-xs font-bold text-slate-500 mb-1">1. 최종 선정 후보지 및 선정 이유</div>
+            <div class="font-bold text-emerald-900 text-sm mb-2" id="rep-candidate">선정 후보지: (미선택)</div>
+            <div class="text-sm text-slate-800 whitespace-pre-wrap leading-relaxed min-h-[4rem]" id="rep-1-reason">(작성된 내용이 없다)</div>
+          </div>
+        </div>
+
+        <!-- 섹션 2 -->
+        <div class="space-y-3">
+          <h3 class="text-base font-extrabold text-slate-900 border-b-2 border-slate-800 pb-1">
+            Ⅱ. 생태통로 건설 후 효과 조사 설계
+          </h3>
+          <div>
+            <div class="text-xs font-bold text-slate-700 mb-1.5">1. 대조 실험 설계</div>
+            <table class="w-full border-collapse border border-slate-400 text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100">
+                  <th class="border border-slate-400 p-2 w-36">구분</th>
+                  <th class="border border-slate-400 p-2 w-1/2">대조군</th>
+                  <th class="border border-slate-400 p-2 w-1/2">실험군</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th class="border border-slate-400 p-2.5 bg-slate-50 text-left">설정 내용<br>(구체적 구간 및 조건)</th>
+                  <td class="border border-slate-400 p-2.5 align-top whitespace-pre-wrap leading-relaxed" id="rep-2-control">-</td>
+                  <td class="border border-slate-400 p-2.5 align-top whitespace-pre-wrap leading-relaxed" id="rep-2-exp">-</td>
+                </tr>
+                <tr>
+                  <th class="border border-slate-400 p-2.5 bg-slate-50 text-left">대조군과 실험군 선정 시<br>고려해야 할 사항</th>
+                  <td colspan="2" class="border border-slate-400 p-2.5 align-top whitespace-pre-wrap leading-relaxed" id="rep-2-consider">-</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="space-y-2 pt-1">
+            <div class="text-xs font-bold text-slate-700">2. 검증을 위한 자료 확보 방안</div>
+            <div class="p-3 rounded-lg border border-slate-300 space-y-2 text-xs sm:text-sm">
+              <div>
+                <span class="font-bold text-slate-900">(1) 이동 경로 및 실제 횡단 여부 검증:</span>
+                <p class="text-slate-800 whitespace-pre-wrap mt-0.5 leading-relaxed" id="rep-2-method1">-</p>
+              </div>
+              <div class="border-t border-slate-200 pt-2">
+                <span class="font-bold text-slate-900">(2) 로드킬 예방 효과 검증:</span>
+                <p class="text-slate-800 whitespace-pre-wrap mt-0.5 leading-relaxed" id="rep-2-method2">-</p>
+              </div>
+              <div class="border-t border-slate-200 pt-2">
+                <span class="font-bold text-slate-900">(3) 서식지 연결성 회복(장기 생물학적 지표):</span>
+                <p class="text-slate-800 whitespace-pre-wrap mt-0.5 leading-relaxed" id="rep-2-method3">-</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 섹션 3 -->
+        <div class="space-y-2">
+          <h3 class="text-base font-extrabold text-slate-900 border-b-2 border-slate-800 pb-1">
+            Ⅲ. 효과 조사 후 문제점 해결 방안
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="p-3.5 rounded-lg border border-slate-300 bg-slate-50/50">
+              <div class="font-bold text-slate-900 mb-1">1) 생태통로 이용량(이동량)이 적은 이유</div>
+              <p class="text-slate-800 whitespace-pre-wrap leading-relaxed" id="rep-3-cause">-</p>
+            </div>
+            <div class="p-3.5 rounded-lg border border-slate-300 bg-slate-50/50">
+              <div class="font-bold text-slate-900 mb-1">2) 생태통로 이용 활성화 개선 방법</div>
+              <p class="text-slate-800 whitespace-pre-wrap leading-relaxed" id="rep-3-solution">-</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 커스텀 토스트 메시지 -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 no-print">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-msg">알림</span>
+  </div>
+
+  <!-- 초기화 확인 모달 -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl space-y-4">
+      <h3 class="text-lg font-bold text-slate-900">작성 내용을 초기화할까?</h3>
+      <p class="text-sm text-slate-600">지금까지 입력한 학번, 이름, 모든 탐구 보고서 답변이 삭제되며 되돌릴 수 없다.</p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50">취소</button>
+        <button onclick="confirmReset()" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-sm font-semibold hover:bg-rose-700">전체 삭제</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'eco_corridor_report_v1';
+
+    const state = {
+      metaYear: '2026',
+      metaMonth: '',
+      metaDay: '',
+      metaWeekday: '',
+      metaPeriod: '',
+      studentClass: '',
+      studentNumber: '',
+      studentName: '',
+      selectedCandidate: '',
+      ans1Reason: '',
+      ans2Control: '',
+      ans2Exp: '',
+      ans2Consider: '',
+      ans2Method1: '',
+      ans2Method2: '',
+      ans2Method3: '',
+      ans3Cause: '',
+      ans3Solution: ''
+    };
+
+    const candidateLabels = {
+      A: '후보지 A (관악산-우면산 연결 녹지축)',
+      B: '후보지 B (탄천-한강 합류부 간선도로 구간)',
+      C: '후보지 C (북한산국립공원 경계 외곽순환부)'
+    };
+
+    function init() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          Object.assign(state, JSON.parse(saved));
+        } catch (e) {
+          console.error('Failed to parse saved state', e);
+        }
+      }
+
+      document.getElementById('meta-year').value = state.metaYear || '2026';
+      document.getElementById('meta-month').value = state.metaMonth || '';
+      document.getElementById('meta-day').value = state.metaDay || '';
+      document.getElementById('meta-weekday').value = state.metaWeekday || '';
+      document.getElementById('meta-period').value = state.metaPeriod || '';
+
+      document.getElementById('student-class').value = state.studentClass || '';
+      document.getElementById('student-number').value = state.studentNumber || '';
+      document.getElementById('student-name').value = state.studentName || '';
+      document.getElementById('ans-1-reason').value = state.ans1Reason || '';
+      document.getElementById('ans-2-control').value = state.ans2Control || '';
+      document.getElementById('ans-2-exp').value = state.ans2Exp || '';
+      document.getElementById('ans-2-consider').value = state.ans2Consider || '';
+      document.getElementById('ans-2-method1').value = state.ans2Method1 || '';
+      document.getElementById('ans-2-method2').value = state.ans2Method2 || '';
+      document.getElementById('ans-2-method3').value = state.ans2Method3 || '';
+      document.getElementById('ans-3-cause').value = state.ans3Cause || '';
+      document.getElementById('ans-3-solution').value = state.ans3Solution || '';
+
+      if (state.selectedCandidate) {
+        applyCandidateUI(state.selectedCandidate);
+      }
+
+      bindInputs();
+      updateBadges();
+      updateCharCount();
+      renderPreview();
+    }
+
+    function bindInputs() {
+      const mapping = [
+        ['meta-year', 'metaYear'],
+        ['meta-month', 'metaMonth'],
+        ['meta-day', 'metaDay'],
+        ['meta-weekday', 'metaWeekday'],
+        ['meta-period', 'metaPeriod'],
+        ['student-class', 'studentClass'],
+        ['student-number', 'studentNumber'],
+        ['student-name', 'studentName'],
+        ['ans-1-reason', 'ans1Reason'],
+        ['ans-2-control', 'ans2Control'],
+        ['ans-2-exp', 'ans2Exp'],
+        ['ans-2-consider', 'ans2Consider'],
+        ['ans-2-method1', 'ans2Method1'],
+        ['ans-2-method2', 'ans2Method2'],
+        ['ans-2-method3', 'ans2Method3'],
+        ['ans-3-cause', 'ans3Cause'],
+        ['ans-3-solution', 'ans3Solution']
+      ];
+
+      mapping.forEach(([elId, key]) => {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        el.addEventListener('input', (e) => {
+          state[key] = e.target.value;
+          saveState();
+          updateBadges();
+          if (elId === 'ans-1-reason') updateCharCount();
+        });
+      });
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      const status = document.getElementById('save-status');
+      status.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-ping"></span> 저장 중...';
+      clearTimeout(window._saveTimer);
+      window._saveTimer = setTimeout(() => {
+        status.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> 자동 저장됨';
+      }, 500);
+    }
+
+    function updateCharCount() {
+      const len = (state.ans1Reason || '').length;
+      document.getElementById('count-1').textContent = `${len}자`;
+    }
+
+    function switchStep(stepNum) {
+      document.querySelectorAll('.step-section').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(`step-${stepNum}`).classList.remove('hidden');
+
+      document.querySelectorAll('.step-tab').forEach((tab, idx) => {
+        const current = idx + 1;
+        if (current === stepNum) {
+          tab.className = 'step-tab flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap transition-all bg-white text-emerald-950 shadow-sm' + (current === 4 ? ' ml-auto' : '');
+        } else {
+          tab.className = 'step-tab flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all text-emerald-100 hover:bg-emerald-700/60' + (current === 4 ? ' ml-auto border border-emerald-500/40' : '');
+        }
+      });
+
+      if (stepNum === 4) {
+        renderPreview();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setDataView(view) {
+      const tableView = document.getElementById('data-table-view');
+      const cardsView = document.getElementById('data-cards-view');
+      const tableBtn = document.getElementById('view-table-btn');
+      const cardsBtn = document.getElementById('view-cards-btn');
+
+      if (view === 'table') {
+        tableView.classList.remove('hidden');
+        cardsView.classList.add('hidden');
+        tableBtn.className = 'px-3 py-1.5 rounded-md font-semibold bg-emerald-600 text-white transition';
+        cardsBtn.className = 'px-3 py-1.5 rounded-md font-semibold text-slate-300 hover:text-white transition';
+      } else {
+        tableView.classList.add('hidden');
+        cardsView.classList.remove('hidden');
+        cardsBtn.className = 'px-3 py-1.5 rounded-md font-semibold bg-emerald-600 text-white transition';
+        tableBtn.className = 'px-3 py-1.5 rounded-md font-semibold text-slate-300 hover:text-white transition';
+      }
+    }
+
+    function selectCandidate(cand) {
+      state.selectedCandidate = cand;
+      applyCandidateUI(cand);
+      saveState();
+      updateBadges();
+      showToast(`${candidateLabels[cand]}을(를) 최종 후보지로 선택했다.`);
+    }
+
+    function applyCandidateUI(cand) {
+      ['A', 'B', 'C'].forEach(c => {
+        const btn = document.getElementById(`cand-btn-${c}`);
+        const check = btn.querySelector('.cand-check');
+        if (c === cand) {
+          btn.className = 'candidate-card text-left p-4 rounded-xl border-2 border-emerald-600 bg-emerald-50/70 shadow-xs focus:outline-none';
+          check.className = 'cand-check w-5 h-5 rounded-full bg-emerald-600 border-2 border-emerald-600 flex items-center justify-center text-white text-xs font-bold';
+        } else {
+          btn.className = 'candidate-card text-left p-4 rounded-xl border-2 border-slate-200 hover:border-slate-300 bg-white focus:outline-none';
+          check.className = 'cand-check w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center text-transparent text-xs';
+        }
+      });
+    }
+
+    function updateBadges() {
+      const s1Done = state.selectedCandidate && state.ans1Reason.trim().length > 5;
+      const s2Done = state.ans2Control.trim() && state.ans2Exp.trim() && state.ans2Method1.trim() && state.ans2Method2.trim() && state.ans2Method3.trim();
+      const s3Done = state.ans3Cause.trim() && state.ans3Solution.trim();
+
+      setBadgeColor('badge-1', s1Done);
+      setBadgeColor('badge-2', s2Done);
+      setBadgeColor('badge-3', s3Done);
+    }
+
+    function setBadgeColor(id, done) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.className = done ? 'w-2 h-2 rounded-full bg-emerald-400' : 'w-2 h-2 rounded-full bg-amber-400';
+    }
+
+    function renderPreview() {
+      const y = state.metaYear.trim() || '2026';
+      const m = state.metaMonth.trim() || '  ';
+      const d = state.metaDay.trim() || '  ';
+      const w = state.metaWeekday.trim() || '  ';
+      const p = state.metaPeriod.trim() || '  ';
+      document.getElementById('rep-date').textContent = `${y}년 ${m}월 ${d}일 ${w}요일 ${p}교시`;
+
+      document.getElementById('rep-class').textContent = state.studentClass ? `${state.studentClass}반` : '___반';
+      document.getElementById('rep-num').textContent = state.studentNumber ? `${state.studentNumber}번` : '___번';
+      document.getElementById('rep-name').textContent = state.studentName ? `이름: ${state.studentName}` : '이름: ________';
+
+      document.getElementById('rep-candidate').textContent = state.selectedCandidate
+        ? `선정 후보지: ${candidateLabels[state.selectedCandidate]}`
+        : '선정 후보지: (아직 선택되지 않았다)';
+
+      document.getElementById('rep-1-reason').textContent = state.ans1Reason.trim() || '(작성된 내용이 없다)';
+      document.getElementById('rep-2-control').textContent = state.ans2Control.trim() || '(작성된 내용이 없다)';
+      document.getElementById('rep-2-exp').textContent = state.ans2Exp.trim() || '(작성된 내용이 없다)';
+      document.getElementById('rep-2-consider').textContent = state.ans2Consider.trim() || '(작성된 내용이 없다)';
+      document.getElementById('rep-2-method1').textContent = state.ans2Method1.trim() || '(작성된 내용이 없다)';
+      document.getElementById('rep-2-method2').textContent = state.ans2Method2.trim() || '(작성된 내용이 없다)';
+      document.getElementById('rep-2-method3').textContent = state.ans2Method3.trim() || '(작성된 내용이 없다)';
+      document.getElementById('rep-3-cause').textContent = state.ans3Cause.trim() || '(작성된 내용이 없다)';
+      document.getElementById('rep-3-solution').textContent = state.ans3Solution.trim() || '(작성된 내용이 없다)';
+
+      const missing = [];
+      if (!state.studentName.trim()) missing.push('학생 이름');
+      if (!state.selectedCandidate) missing.push('최종 후보지 선택');
+      if (!state.ans1Reason.trim()) missing.push('후보지 선정 이유');
+      if (!state.ans2Control.trim() || !state.ans2Exp.trim()) missing.push('대조 실험 설정 내용');
+      if (!state.ans2Consider.trim()) missing.push('대조군·실험군 고려사항');
+      if (!state.ans2Method1.trim() || !state.ans2Method2.trim() || !state.ans2Method3.trim()) missing.push('검증 자료 확보 방법');
+      if (!state.ans3Cause.trim() || !state.ans3Solution.trim()) missing.push('사후 문제점 원인 및 개선 방법');
+
+      const alertBox = document.getElementById('incomplete-alert');
+      if (missing.length > 0) {
+        alertBox.classList.remove('hidden');
+        document.getElementById('incomplete-list').textContent = missing.join(', ');
+      } else {
+        alertBox.classList.add('hidden');
+      }
+    }
+
+    function copyReportText() {
+      const y = state.metaYear.trim() || '2026';
+      const m = state.metaMonth.trim() || '__';
+      const d = state.metaDay.trim() || '__';
+      const w = state.metaWeekday.trim() || '_';
+      const p = state.metaPeriod.trim() || '_';
+
+      const text = `[1학년 통합과학2 탐구활동 보고서 - 생태통로를 위한 연구]
+일시: ${y}년 ${m}월 ${d}일 ${w}요일 ${p}교시
+학번/이름: 1학년 ${state.studentClass || '__'}반 ${state.studentNumber || '__'}번 ${state.studentName || '____'}
+
+Ⅰ. 생태통로 후보지 선정 및 타당성 분석
+- 최종 선정 후보지: ${state.selectedCandidate ? candidateLabels[state.selectedCandidate] : '미선택'}
+- 선정 이유:
+${state.ans1Reason || '(미작성)'}
+
+Ⅱ. 생태통로 건설 후 효과 조사 설계
+1. 대조 실험 설계
+- 대조군: ${state.ans2Control || '(미작성)'}
+- 실험군: ${state.ans2Exp || '(미작성)'}
+- 선정 시 고려사항: ${state.ans2Consider || '(미작성)'}
+
+2. 검증을 위한 자료 확보
+(1) 이동 경로 및 실제 횡단 여부 검증: ${state.ans2Method1 || '(미작성)'}
+(2) 로드킬 예방 효과 검증: ${state.ans2Method2 || '(미작성)'}
+(3) 서식지 연결성 회복(장기 생물학적 지표): ${state.ans2Method3 || '(미작성)'}
+
+Ⅲ. 효과 조사 후 문제점 해결
+- 이동량이 적은 이유:
+${state.ans3Cause || '(미작성)'}
+- 개선 방법:
+${state.ans3Solution || '(미작성)'}`;
+
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('보고서 전체 내용이 클립보드에 복사되었다.');
+      }).catch(() => {
+        showToast('복사에 실패했다. 직접 드래그하여 복사하자.');
+      });
+    }
+
+    function resetAllData() {
+      document.getElementById('reset-modal').classList.remove('hidden');
+    }
+
+    function closeResetModal() {
+      document.getElementById('reset-modal').classList.add('hidden');
+    }
+
+    function confirmReset() {
+      localStorage.removeItem(STORAGE_KEY);
+      Object.keys(state).forEach(k => state[k] = k === 'metaYear' ? '2026' : '');
+      closeResetModal();
+      init();
+      switchStep(1);
+      showToast('모든 입력 내용이 초기화되었다.');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2800);
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
